@@ -39,7 +39,7 @@ def trenuj():
     nazwy_cech = list(model.named_steps["kod"].get_feature_names_out())
 
     tekst_drzewa = export_text(drzewo, feature_names=nazwy_cech)
-    (KATALOG_ML / "reguly_drzewa.txt").write_text(tekst_drzewa, encoding="utf-8")
+    (KATALOG_ML / "drzewo.txt").write_text(tekst_drzewa, encoding="utf-8")
     print("=== Reguły drzewa (max_depth=4) ===")
     print(tekst_drzewa)
 
@@ -55,7 +55,7 @@ def trenuj():
     )
     plt.tight_layout()
     plt.savefig(KATALOG_ML / "drzewo.png")
-    print("Zapisano: ml/reguly_drzewa.txt oraz ml/drzewo.png")
+    print("Zapisano: ml/drzewo.txt oraz ml/drzewo.png")
 
 
 if __name__ == "__main__":
